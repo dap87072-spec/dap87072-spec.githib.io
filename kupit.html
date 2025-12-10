@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Купить - Копейский Кирпичный Завод</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .calculator {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .calculator label, .calculator input, .calculator select {
+            display: block;
+            margin-bottom: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .calculator input[type="number"], .calculator select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .calculator-results {
+            margin-top: 15px;
+            font-weight: bold;
+            border-top: 1px dashed #ccc;
+            padding-top: 10px;
+        }
+        .razmer.selected {
+            border: 2px solid #007bff;
+            background-color: #e6f0ff;
+        }
+        .razmery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        .razmer {
+            padding: 5px 10px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="shapka">
+    <div class="logo">
+        <img src="https://avatars.mds.yandex.net/i?id=6c6e4b8ee31dd738cdc1d46814f12160_l-9182360-images-thumbs&n=13" alt="Логотип">
+    </div>
+    <div class="menu">
+        <a href="glavnaya.html">Главная</a>
+        <a href="preimushchestva.html">Преимущества</a>
+        <a href="produktsiya.html">Продукция</a>
+        <a href="kupit.html">Купить</a>
+        <a href="kontakty.html">Контакты</a>
+        <div class="svyaz"><button onclick="location.href='kontakty.html'">Связаться</button></div>
+    </div>
+</div>
+
+    <div class="shapka">
+        </div>
+
+    <section id="tovar" class="tovar">
+        <div class="kartochka">
+            <div class="tovar-content">
+                <div class="tovar-photo">
+                    <img src="https://www.копейскийкирпичныйзавод.рф/upload/iblock/ca1/ca137a6f2aec3f9f678dbd9285c3a9d2.png" alt="Кирпич">
+                </div>
+                <div class="tovar-info">
+                    <h2>Клинкерный кирпич</h2>
+                    <p class="tovar-opisanie">Качественный кирпич для строительства и отделки, устойчивый к внешним воздействиям.</p>
+
+                    <div class="razmery" id="brick-sizes">
+                        <div class="razmer" data-dims="0.250,0.125,0.050" onclick="selectSize(this)">250x125x50</div>
+                        <div class="razmer" data-dims="0.260,0.120,0.075" onclick="selectSize(this)">260x120x75</div>
+                        <div class="razmer" data-dims="0.265,0.125,0.065" onclick="selectSize(this)">265x125x65</div>
+                        <div class="razmer" data-dims="0.265,0.140,0.070" onclick="selectSize(this)">265x140x70</div>
+                        <div class="razmer" data-dims="0.280,0.130,0.090" onclick="selectSize(this)">280x130x90</div>
+                        <div class="razmer" data-dims="0.280,0.140,0.075" onclick="selectSize(this)">280x140x75</div>
+                        <div class="razmer" data-dims="0.300,0.140,0.075" onclick="selectSize(this)">300x140x75</div>
+                        <div class="razmer" data-dims="0.300,0.140,0.080" onclick="selectSize(this)">300x140x80</div>
+                        <div class="razmer" data-dims="0.300,0.145,0.075" onclick="selectSize(this)">300x145x75</div>
+                        <div class="razmer" data-dims="0.300,0.150,0.080" onclick="selectSize(this)">300x150x80</div>
+                    </div>
+
+                    <div class="cena" id="unit-price" data-price="34">34 руб/шт</div>
+                    <div class="cena-mashina">153 680 руб/машина</div>
+
+                    <button class="zakaz" onclick="zakazat()">Заказать</button>
+
+                    <div class="calculator">
+                        <h3>Расчет количества</h3>
+                        <label for="wall-area">Площадь стены, м²:</label>
+                        <input type="number" id="wall-area" value="10" min="1" step="0.5" oninput="calculate()">
+
+                        <label for="wall-thickness">Толщина кладки (кирпичей):</label>
+                        <select id="wall-thickness" onchange="calculate()">
+                            <option value="0.5">0.5 кирпича</option>
+                            <option value="1" selected>1 кирпич</option>
+                            <option value="1.5">1.5 кирпича</option>
+                            <option value="2">2 кирпича</option>
+                        </select>
+
+                        <div class="calculator-results">
+                            <p>Требуемое кол-во кирпича: <span id="result-amount">0</span> шт.</p>
+                            <p>Примерная стоимость: <span id="result-cost">0</span> руб.</p>
+                            <p class="small-text"><i>(Расчет приблизительный, без учета боя и проемов. Шов 10 мм)</i></p>
+                        </div>
+                    </div>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let selectedSizeElement = null;
+        let selectedDimensions = { L: 0.250, H: 0.050 }; 
+
+        const thicknessCoefficients = {
+            '0.5': 1, 
+            '1': 2,   
+            '1.5': 3, 
+            '2': 4    
+        };
+
+        function calculate() {
+        
+            if (!selectedSizeElement) {
+                document.getElementById('result-amount').textContent = 'Выберите размер';
+                document.getElementById('result-cost').textContent = '—';
+                return;
+            }
+
+            const area = parseFloat(document.getElementById('wall-area').value);
+            const thicknessKey = document.getElementById('wall-thickness').value;
+            const pricePerUnit = parseFloat(document.getElementById('unit-price').dataset.price);
+
+            const L = selectedDimensions.L;
+            const H = selectedDimensions.H;
+            const Joint = 0.01;
+
+            const brickAreaWithJoint = (L + Joint) * (H + Joint);
+
+            
+            const unitsPerSqMeter = 1 / brickAreaWithJoint;
+
+            
+            const thicknessCoef = thicknessCoefficients[thicknessKey] || 1;
+
+            
+            const totalBricks = Math.ceil(area * unitsPerSqMeter * thicknessCoef);
+
+           
+            const totalCost = (totalBricks * pricePerUnit).toFixed(0);
+
+            
+            document.getElementById('result-amount').textContent = totalBricks.toLocaleString('ru-RU');
+            document.getElementById('result-cost').textContent = totalCost.toLocaleString('ru-RU');
+        }
+
+        function selectSize(element) {
+            
+            document.querySelectorAll('.razmer').forEach(size => {
+                size.classList.remove('selected');
+            });
+            
+            
+            element.classList.add('selected');
+            selectedSizeElement = element;
+
+            
+            const dims = element.dataset.dims.split(',').map(Number); 
+            
+            selectedDimensions = {
+                L: dims[0], 
+                H: dims[2]  
+            };
+            
+           
+            calculate();
+        }
+
+        function zakazat() {
+            if (selectedSizeElement) {
+                const totalBricks = document.getElementById('result-amount').textContent.replace(/\s/g, '');
+                alert('Выбран размер: ' + selectedSizeElement.textContent + '. Количество: ' + totalBricks + ' шт. Перенаправляем на страницу контактов для оформления заказа.');
+                window.location.href = 'kontakty.html';
+            } else {
+                alert('Пожалуйста, выберите размер кирпича.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const firstSize = document.querySelector('.razmer');
+            if (firstSize) {
+                firstSize.click();
+            } else {
+                
+                calculate();
+            }
+        });
+    </script>
+
+        <footer class="podval">
+    <p>© 2025 Копейский Кирпичный Завод</p>
+        <a href="glavnaya.html">На главную</a>
+    <a href="preimushchestva.html">Преимущества</a>
+    <a href="produktsiya.html">Продукция</a>
+    <a href="kontakty.html">Контакты</a>
+</footer>
+
+</body>
+</html>

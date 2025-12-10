@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Копейский Кирпичный Завод</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="shapka">
+    <div class="logo">
+        <img src="https://avatars.mds.yandex.net/i?id=6c6e4b8ee31dd738cdc1d46814f12160_l-9182360-images-thumbs&n=13" alt="Логотип">
+    </div>
+    <div class="menu">
+        <a href="glavnaya.html">Главная</a>
+        <a href="preimushchestva.html">Преимущества</a>
+        <a href="produktsiya.html">Продукция</a>
+        <a href="kupit.html">Купить</a>
+        <a href="kontakty.html">Контакты</a>
+        <div class="svyaz"><button onclick="location.href='kontakty.html'">Связаться</button></div>
+    </div>
+</div>
+
+    <div class="shapka">
+        </div>
+        
+    <section id="kontakty" class="kontakty">
+        <div class="kontakty-container">
+            <h2>Контактная информация</h2>
+
+            <div class="kontakty-info">
+                <div class="kontakty-item">
+                    <strong>ТЕЛЕФОН:</strong>
+                    8 800 500 97 43
+                </div>
+
+                <div class="kontakty-item">
+                    <strong>ВРЕМЯ РАБОТЫ:</strong>
+                    09.00-18.00
+                    <div class="vremya-raboty">ежедневно</div>
+                </div>
+
+                <div class="kontakty-item">
+                    <strong>E-MAIL АДРЕС:</strong>
+                    kopeisky.kirpitch@yandex.ru
+                </div>
+
+                <div class="kontakty-item">
+                    <strong>АДРЕС:</strong>
+                    город Копейск
+                </div>
+
+                <div class="kontakty-item">
+                    <div style="margin-top: 15px; color: #666;">
+                        Отгрузки производится ежедневно с 8.00 до 19.00 по предварительным заявкам
+                    </div>
+                </div>
+            </div>
+
+            <form class="forma" id="contactForm">
+                <div class="pole">
+                    <label>Имя</label>
+                    <input type="text" placeholder="Ваше имя" id="name" required>
+                </div>
+
+                <div class="pole">
+                    <label>Телефон</label>
+                    <input type="tel" placeholder="Ваш телефон" id="phone" required>
+                </div>
+
+                <div class="pole">
+                    <label>E-mail</label>
+                    <input type="email" placeholder="Ваш e-mail" id="email">
+                </div>
+
+                <div class="pole">
+                    <label>Введите свой вопрос...</label>
+                    <textarea placeholder="Напишите ваш вопрос здесь..." id="question"></textarea>
+                </div>
+
+                <div class="captcha">
+                    <div style="font-size: 16px; margin-bottom: 15px; color: #2c3e50;">
+                        <strong>Защита от автоматических сообщений</strong><br>
+                        <span style="font-size: 14px;">Введите код с картинки*</span>
+                    </div>
+
+                    <div class="captcha-kod" id="captchaImage"></div>
+
+                    <div class="captcha-vvod">
+                        <input type="text" id="captchaInput" placeholder="Введите код" required>
+                    </div>
+
+                    <button type="button" class="obnovit-captcha" id="refreshCaptcha">
+                        Обновить код
+                    </button>
+                </div>
+
+                <div class="soglasie">
+                    <input type="checkbox" id="soglasie" required>
+                    <label for="soglasie">
+                        Я даю согласие на обработку своих персональных данных и соглашаюсь с текстом,
+                        <a href="#">приведенным по ссылке</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="otpravit">Отправить</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="podval">
+        </footer>
+
+    <script src="script.js"></script> </body>
+
+    <footer class="podval">
+    <p>© 2025 Копейский Кирпичный Завод</p>
+    <a href="glavnaya.html">На главную</a>
+    <a href="preimushchestva.html">Преимущества</a>
+    <a href="produktsiya.html">Продукция</a>
+    <a href="kupit.html">Купить</a>
+</footer>
+
+</html>
